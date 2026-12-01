@@ -1,141 +1,176 @@
-### Uplode Date: 25 April 2026  
+<div align="center">
 
-# 🌐 Shahnaz Keya Portfolio Website
+# 🎓 Shahnaz Jasmeen Keya — Portfolio Website
 
-A modern, responsive, and animated personal portfolio website built using **HTML, CSS, and Font Awesome icons**. This project showcases professional identity, articles, activities, and personal information in a clean and elegant design.
+**Personal academic portfolio of a Lecturer (English), educator and researcher.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-shahnaz--keya.web.app-0284c7?style=for-the-badge&logo=firebase&logoColor=white)](https://shahnaz-keya.web.app/)
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Apps Script](https://img.shields.io/badge/Apps%20Script-4285F4?style=flat-square&logo=google&logoColor=white)
+
+</div>
 
 ---
 
+## 🔗 Live Link
+
+👉 **https://shahnaz-keya.web.app/**
 
 ## ✨ Features
 
--  Fully responsive design  "Desktop"
--  Modern UI with smooth animations
--  Sticky navigation and animated menu hover effects
--  Hero cover section with animated quote text
--  About section with personal introduction
--  Articles grid layout
--  Activities section with clean card design
--  Social media icon integration (Facebook, LinkedIn, WhatsApp)
--  Lightweight (no frameworks used)
+### 🌐 Public Website
+| Feature | Description |
+|---------|-------------|
+| 🎨 Modern UI | Clean, professional sky blue design |
+| 📱 Responsive | Works on phone, tablet and desktop |
+| 🍔 Smart Navigation | Mobile menu, active section highlight, back to top button |
+| ⌨️ Animations | Typing effect, scroll reveal, loading screen and skeleton cards |
+| 📚 Live Publications | Updates in real time from Firebase |
+| 📖 Detail View | Full write-up with its own shareable link |
+| ♿ Accessibility | Keyboard-friendly publication cards and reduced motion support |
+
+### 🛠️ Admin Panel
+| Feature | Description |
+|---------|-------------|
+| 🔑 Sign In | Email and password login with show/hide password |
+| ➕ Manage | Add, edit and delete publications |
+| 🔍 Search | Find publications by title |
+| 🖼️ Preview | See the image before saving |
+| 🔔 Notifications | Success and error messages, delete confirmation |
+
+### 📩 Contact System
+| Feature | Description |
+|---------|-------------|
+| 📊 Storage | Every valid message is saved to Google Sheets |
+| 📧 Owner Alert | Email notification with one-click reply |
+| ✅ Auto Reply | Confirmation email to the visitor |
+| 🏷️ Status Tracking | Sheet shows whether the owner email was sent |
 
 ---
 
-## 🛠️ Technologies Used
+## 🔒 Security
 
+| Layer | Protection |
+|-------|------------|
+| Authentication | Admin sign in is verified by Firebase Authentication |
+| Database Access | Public read, admin-only write through Database Rules *(setup required)* |
+| Brute Force Slowdown | Wait of 2s, 4s, 8s and 16s after wrong passwords |
+| Temporary Lockout | 5 failed attempts lock the form for 15 minutes, doubling up to 24 hours |
+| XSS Protection | Publication data and email content are escaped before display |
+| Formula Injection | Form values are neutralised before being written to the Sheet |
+| Input Validation | Required fields, email format check and length limits on the server |
+| Spam Trap | Hidden honeypot field filters simple bots |
+| Safe Auto Reply | Visitor's submitted text is not echoed back in the confirmation email |
+| Safe Writes | Script lock prevents simultaneous submissions from colliding |
+| Search Privacy | Admin page asks search engines not to index it (`noindex`) |
+| HTTPS | Firebase Hosting serves the site over an encrypted connection |
 
-| Technology | Purpose |
-|---|---|
-| **HTML5** | Semantic markup and structure |
-| **CSS3** | Styling with gradients and animations |
-| **JavaScript** | logic |
-| **App Script** | Backend |
-| **Google Sheet** | Data Base |
+### 🔁 How Login Protection Works
 
----
+```
+Wrong password  →  wait 2s → 4s → 8s → 16s
+5th failure     →  locked 15 min → 30 min → 1 hr → ... → max 24 hr
+Correct login   →  counter reset
+```
 
-## 📌 Website Sections
+### ✅ Security Checklist
 
-||
-|------|
-| Header Navigation |
-| Hero Cover Section |
-| About Me Section |
-| Latest Articles Grid |
-| Activities Timeline |
-| Footer |
-| Contact |
-| Message |
+- [ ] Publish the Database Rules with your admin UID
+- [ ] Disable new user sign-up
+- [ ] Use a long, unique admin password
+- [ ] Add Firebase App Check (requires extra code) before enforcing it
 
+### ⚠️ Known Limitations
 
----
-
-## 🎯 Purpose
-
-This portfolio is designed for:
-- Personal branding
-- Educational profile showcase
-- Digital creator presentation
-- Academic and professional identity
-
----
-
-## 📷 UI Highlights
-
-- Smooth hover animations
-- Floating logo effect
-- Cover text animated glow effect
-- Responsive grid system
-- Clean card-based layout
+- The login lockout is stored in the browser. Clearing browser data, using a private window or calling the Firebase API directly bypasses it. Server-side protection depends on Firebase settings.
+- The contact form has no CAPTCHA or rate limit, so the honeypot will not stop targeted spam.
+- The Firebase web config is public by design. Data is protected by Database Rules, not by hiding the config.
 
 ---
 
-![Preview](https://i.pinimg.com/736x/c1/cf/11/c1cf119d545549f2f615bee9a4d13c61.jpg)
+## 🛠️ Tech Stack
 
+| Part | Technology |
+|------|------------|
+| Frontend | HTML, CSS, JavaScript |
+| Database | Firebase Realtime Database |
+| Authentication | Firebase Authentication |
+| Hosting | Firebase Hosting |
+| Contact Backend | Google Apps Script + Google Sheets |
 
+## 📁 Project Structure
 
+```
+├── index.html    # Public website
+├── admin.html    # Publications admin panel
+├── Code.gs       # Google Apps Script backend
+└── README.md
+```
 
+## 🚀 Getting Started
 
+### 1. Clone and run locally
 
-## 👩‍💻 Author
+```bash
+git clone https://github.com/<your-username>/<your-repo>.git
+cd <your-repo>
+python -m http.server 5500
+```
 
-**mh heidoy**  
+Open `http://localhost:5500`
 
+### 2. Firebase setup
+1. Create a Firebase project.
+2. Enable **Authentication → Email/Password** and add the admin user.
+3. Disable new user sign-up under **Authentication → Settings → User actions**.
+4. Create a **Realtime Database**.
+5. Replace `firebaseConfig` in `index.html` and `admin.html`.
+6. Set the database rules:
+
+```json
+{
+  "rules": {
+    "publications": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === '*****ADMIN_UID'"
+    }
+  }
+}
+```
+
+### 3. Contact form setup
+1. Create a Google Sheet and open **Extensions → Apps Script**.
+2. Paste `Code.gs` and set `OWNER_EMAIL`.
+3. Run `testSetup` once and allow permissions.
+4. **Deploy → New deployment → Web app** (Execute as: **Me**, Access: **Anyone**).
+5. Put the `/exec` URL into `scriptURL` in `index.html`.
+
+### 4. Deploy
+
+```bash
+npm install -g firebase-tools
+firebase login
+firebase init hosting
+firebase deploy
+```
+
+> During `firebase init`, do not overwrite your existing `index.html`.
+
+## 📬 Contact
+
+- 🌐 Website: [shahnaz-keya.web.app](https://shahnaz-keya.web.app/)
+- 📧 Email: shahnazkeya@gmail.com
+- 💼 LinkedIn: [Shahnaz Keya](https://www.linkedin.com/in/shahnaz-keya-a8aaa7269/)
+- 📘 Facebook: [Shahnaz Keya](https://www.facebook.com/shahnazkeya.keyamony)
 
 ---
 
-## 📜 License
+<div align="center">
 
-This project is open-source and free to use for learning and personal customization.
+© 2026 Shahnaz Jasmeen Keya. All Rights Reserved.
 
----
-
-⭐ If you like this project, don't forget to star the repo!
-
-
----
-
-
-
-<p align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=22&duration=3000&color=00F6FF&center=true&vCenter=true&width=520&lines=🌐+Connect+With+Me+🌐"/>
-</p>
-
-<p align="center">
-<a href="https://bsky.app/profile/mhhridoy7907.bsky.social">
-<img src="https://cdn.simpleicons.org/bluesky" height="48"/>
-</a>
-<a href="https://wa.me/8801962388570">
-<img src="https://cdn.simpleicons.org/whatsapp" height="48"/>
-</a>
-<a href="https://www.facebook.com/mh.hridoy.567130">
-<img src="https://cdn.simpleicons.org/facebook" height="48"/>
-</a>
-<a href="https://pinterest.com/mhhridoy7907">
-<img src="https://cdn.simpleicons.org/pinterest" height="48"/>
-</a>
-<a href="https://tiktok.com/@mh2hridoy__">
-<img src="https://cdn.simpleicons.org/tiktok" height="48"/>
-</a>
-<a href="https://twitch.tv/mhhridoy7907">
-<img src="https://cdn.simpleicons.org/twitch" height="48"/>
-</a>
-<a href="https://x.com/mhhridoy7907">
-<img src="https://cdn.simpleicons.org/x" height="48"/>
-</a>
-<a href="https://www.youtube.com/@mh2_hridoy">
-<img src="https://cdn.simpleicons.org/youtube" height="48"/>
-</a>
-<a href="mailto:mhhridoy7907@gmail.com">
-<img src="https://cdn.simpleicons.org/gmail" height="48"/>
-</a>
-</p>
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/74038190/216649452-6e7b3d0a-5c2a-4b9a-9f37-0c64f7a3b5f0.gif" width="170"/>
-</p>
-
-<p align="center">
-WhatsApp Number:  +880 1962-388570
-</p>
-
+</div>
