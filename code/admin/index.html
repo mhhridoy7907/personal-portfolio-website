@@ -1,1 +1,103 @@
   
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0284c7">
+    <title>Publications Admin - Shahnaz Jasmeen Keya</title>
+    <link rel="icon" type="image/x-icon" href="https://i.pinimg.com/736x/cc/4f/b6/cc4fb600729aa336a1051df67b156a21.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+ <link rel="stylesheet" href="style.css">
+  
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Publications Admin</h1>
+        <div class="head-actions">
+            <a href="https://shahnaz-keya.web.app/" target="_blank" title="View Website"><i class="fas fa-globe"></i>
+                <span>View Website</span></a>
+            <button id="logoutBtn" title="Log Out" hidden><i class="fas fa-right-from-bracket"></i> <span>Log
+                    Out</span></button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- LOGIN -->
+        <div id="loginScreen">
+            <form class="card login-card" id="loginForm">
+                <div class="lock"><i class="fas fa-lock"></i></div>
+                <h2>Admin Sign In</h2>
+                <input type="email" id="loginEmail" placeholder="Email" autocomplete="username" required>
+                <div class="pass-wrap">
+                    <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password"
+                        required>
+                    <button type="button" class="eye" id="eyeBtn" aria-label="Show password"><i
+                            class="fas fa-eye"></i></button>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+                <p id="loginError" role="alert"></p>
+            </form>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="panel" class="layout" hidden>
+
+            <form class="card" id="pubForm">
+                <h2 class="card-title"><i class="fas fa-pen-to-square"></i> <span id="formTitle">Add Publication</span>
+                </h2>
+
+                <div class="field">
+                    <label for="fTitle">Short Title <b>*</b></label>
+                    <input type="text" id="fTitle" placeholder="e.g. Patriarchy in a Modern Man" required>
+                </div>
+                <div class="field">
+                    <label for="fShortDesc">Short Description <b>*</b> <small id="shortCount">(0
+                            letters)</small></label>
+                    <textarea id="fShortDesc" placeholder="A brief one or two line summary shown on the card..."
+                        required></textarea>
+                </div>
+                <div class="field">
+                    <label for="fFullDesc">Full Description <small>(optional)</small></label>
+                    <textarea id="fFullDesc"
+                        placeholder="The complete write-up shown on the publication's detail page..."></textarea>
+                </div>
+                <div class="field">
+                    <label for="fImage">Image URL <b>*</b></label>
+                    <input type="url" id="fImage" placeholder="https://example.com/image.jpg" required>
+                    <div class="preview" id="preview">Image preview</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> Save
+                        Publication</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn" hidden>Cancel</button>
+                </div>
+            </form>
+
+            <section class="card">
+                <h2 class="card-title">All Publications <span class="count" id="pubCount">0</span></h2>
+                <input type="search" class="search" id="search" placeholder="🔍 Search by title...">
+                <div id="pubList">
+                    <div class="empty-row">Loading...</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script  src="script.js" type="module"> </script>
+
+</body>
+
+</html>
