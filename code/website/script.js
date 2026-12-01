@@ -3,7 +3,7 @@
         function hideLoader() {
             document.getElementById("loader").classList.add("hide");
         }
-        window.addEventListener("load", () => setTimeout(hideLoader, 600));
+        window.addEventListener("load", () => setTimeout(hideLoader, 600)); 
         setTimeout(hideLoader, 2500);
 
         const menu = document.getElementById("menu");
